@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Cerveau — crée tes jeux Roblox avec une équipe d'IA</title>
+<meta name="description" content="Alfred, ton majordome, et le Lead avec ses dix agents imaginent, codent, construisent et testent tes jeux dans Roblox Studio. Démo gratuite.">
+<link rel="canonical" href="https://cerveau-partage.github.io/studio-cerveau/">
+<link rel="icon" href="images/icone-or.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Cerveau — crée tes jeux Roblox avec une équipe d'IA">
+<meta property="og:description" content="Alfred, ton majordome, et le Lead avec ses dix agents imaginent, codent, construisent et testent tes jeux dans Roblox Studio. Démo gratuite.">
+<meta property="og:url" content="https://cerveau-partage.github.io/studio-cerveau/">
+<meta property="og:image" content="https://cerveau-partage.github.io/studio-cerveau/images/hero-or.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070a14}
+a{color:#f5c451;text-decoration:none}a:hover{color:#ffe3a1}
+.fond-or{background:url(images/fond-or.jpg) center/cover}
+.hero-img{background:linear-gradient(90deg,#070a14 32%,#070a14cc 55%,#070a1433),url(images/hero-or.jpg) right center/cover}
+.titre-or{background:linear-gradient(90deg,#ffe3a1,#f5c451,#e9a93a,#ffe3a1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brille 6s linear infinite}
+.cta-or{position:relative;overflow:hidden}
+.cta-or::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff99 50%,transparent 65%);transform:translateX(-120%);animation:reflet 3.4s 1.2s ease-in-out infinite}
+.cta-or:hover{transform:translateY(-2px);box-shadow:0 18px 44px #f5c45166}
+.flotte{animation:flotte 6s ease-in-out infinite}
+.monte{animation:monte .9s cubic-bezier(.2,.8,.2,1) both}
+.carte:hover{border-color:#f5c45166;transform:translateY(-3px)}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(45deg)}
+@keyframes brille{to{background-position:-200% 0}}
+@keyframes reflet{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}}
+@media (prefers-reduced-motion:reduce){.titre-or,.cta-or::after,.flotte,.monte{animation:none}}
+.curseur{animation:clign 1s steps(2) infinite;color:#f5c451;margin-left:1px}
+@keyframes clign{50%{opacity:0}}
+.orbe-lead{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2a1b00;background:radial-gradient(circle at 35% 30%,#ffe9b0,#f5c451 60%,#c98a1f)}
+.points i{animation:point 1.2s infinite;font-style:normal}.points i:nth-child(2){animation-delay:.2s}.points i:nth-child(3){animation-delay:.4s}
+@keyframes point{0%,100%{opacity:.2}50%{opacity:1}}
+.flux-trait{animation:fluxTrait 1.2s linear infinite}
+@keyframes fluxTrait{to{stroke-dashoffset:-24}}
+.comete{position:absolute;left:0;top:0;width:34px;height:44px;margin:-26px 0 0 -17px;offset-rotate:0deg;offset-anchor:50% 60%;animation:comete 2.8s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 0 8px #f5c45166);z-index:2}
+@keyframes comete{from{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}to{offset-distance:100%;opacity:0}}
+.groom-svg{animation:groomBob .7s ease-in-out infinite alternate}
+@keyframes groomBob{to{transform:translateY(-3px) rotate(4deg)}}
+.groom-feu{animation:groomFeu .12s linear infinite alternate;transform-origin:0 6px}
+@keyframes groomFeu{to{transform:scaleY(.75)}}
+.groom-oeil{animation:groomCligne 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes groomCligne{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+.lead-pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 70px #f5c451cc;transform:scale(1.06)}}
+.note-brille{animation:noteb 1.4s ease-out both}
+@keyframes noteb{from{opacity:0;transform:scale(.8);box-shadow:0 0 0 #f5c451}40%{box-shadow:0 0 26px #f5c451aa}to{box-shadow:0 0 0 #f5c45100}}
+@media (prefers-reduced-motion:reduce){.curseur,.points i,.flux-trait,.comete,.lead-pulse,.note-brille,.groom-svg,.groom-feu,.groom-oeil{animation:none}.comete{display:none}}
+</style>
+<style>html{scroll-behavior:smooth}body{overflow-x:hidden}img{max-width:100%}
+@media (max-width:600px){.demo-gauche{min-height:420px!important}.constellation{zoom:.74}.demo-droite{padding:14px!important}
+header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-child{margin-left:auto;padding:8px 14px!important;min-height:38px!important;font-size:14px!important}header nav>div{order:3;width:100%;margin-left:0!important;flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;font-size:14px!important;padding-bottom:2px}}</style>
+</head>
+<body>
+<div style="font-family:Inter,system-ui,sans-serif;color:#eceef4;background:#070a14;min-height:100vh">
+
+<header style="position:sticky;top:0;z-index:5;background:#070a14e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12">
+<nav style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+<a href="#haut" style="display:flex;align-items:center;gap:10px;color:#eceef4"><img src="images/icone-or.png" alt="" style="width:38px;height:38px;border-radius:10px"><span style="font-family:Fraunces,serif;font-size:20px;font-weight:650">Studio Cerveau</span></a>
+<div style="display:flex;flex-wrap:wrap;gap:22px;margin-left:auto;font-size:15px">
+<a href="creations.html" style="color:#c3c9d8">Créations</a><a href="bibliotheque.html" style="color:#c3c9d8">Bibliothèque</a><a href="cerveau.html" style="color:#c3c9d8">Cerveau</a><a href="alfred.html" style="color:#c3c9d8">Alfred</a><a href="#prix" style="color:#c3c9d8">Prix</a>
+</div>
+<a class="cta-or" href="https://github.com/cerveau-partage/studio-cerveau/releases/latest" style="background:linear-gradient(135deg,#ffe3a1,#f5c451 45%,#e9a93a);color:#2a1b00;font-weight:700;padding:11px 20px;border-radius:12px;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;transition:transform .25s,box-shadow .25s">Télécharger</a>
+</nav>
+</header>
+
+<section id="haut" class="hero-img" style="position:relative;min-height:640px;display:flex;align-items:center">
+<div style="max-width:1200px;width:100%;margin:0 auto;padding:80px 24px;box-sizing:border-box">
+<div class="monte" style="max-width:620px">
+<div style="color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px">Pour Roblox Studio · Windows 10 et 11</div>
+<h1 style="font-family:Fraunces,serif;font-weight:650;font-size:clamp(40px,6vw,72px);line-height:1.04;margin:0 0 22px">Crée tes jeux Roblox avec <span class="titre-or">une équipe d'IA.</span></h1>
+<p style="font-size:19px;line-height:1.6;color:#c3c9d8;margin:0 0 32px">Alfred, ton majordome, et le Lead avec ses dix agents imaginent, codent, construisent et testent tes jeux dans Roblox Studio. Tu dis ce que tu veux, ils s'y mettent. Toi, tu choisis et tu valides.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<a class="cta-or" href="https://github.com/cerveau-partage/studio-cerveau/releases/latest" style="background:linear-gradient(135deg,#ffe3a1,#f5c451 45%,#e9a93a);color:#2a1b00;font-weight:750;padding:17px 28px;border-radius:16px;font-size:17px;box-shadow:0 12px 34px #f5c45150;transition:transform .25s,box-shadow .25s">Télécharger gratuitement →</a>
+<a href="#prix" style="border:1px solid #ffffff30;color:#eceef4;padding:16px 24px;border-radius:16px;font-size:16px">Voir les prix</a>
+</div>
+<div style="margin-top:16px;color:#8d95aa;font-size:14px">Démo gratuite · aucune carte demandée · installation en quelques minutes</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:-60px auto 0;padding:0 24px;position:relative">
+<div class="monte" style="border-radius:20px;overflow:hidden;border:1px solid #f5c45140;box-shadow:0 40px 100px #000c,0 0 80px #f5c45118;background:#0c1020">
+<div style="display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #ffffff10"><span style="width:12px;height:12px;border-radius:50%;background:#ff6b6b"></span><span style="width:12px;height:12px;border-radius:50%;background:#f5c451"></span><span style="width:12px;height:12px;border-radius:50%;background:#5fd38d"></span></div>
+<img src="images/capture-atelier.jpg" alt="L'Atelier de Studio Cerveau : le Lead au centre, relié à ses dix agents" style="display:block;width:100%;height:auto">
+</div>
+</section>
+
+
+<section id="demo" style="max-width:1200px;margin:0 auto;padding:110px 24px 20px"><div data-ilot data-logique="logique-demo"><template data-gabarit>
+<div style="color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px">Démonstration</div>
+<h2 style="font-family:Fraunces,serif;font-size:44px;font-weight:650;margin:0 0 12px;line-height:1.1">Regarde l'équipe travailler.</h2>
+<p style="color:#a3abbd;font-size:17px;margin:0 0 34px;max-width:640px;line-height:1.6">Tu demandes. Le Lead fait un plan, confie chaque morceau au bon agent, et tu vois tout avancer : qui travaille, ce qu'il lit dans le Cerveau, ce qui est fini. Tout est dit simplement, et un clic sur une étape montre le détail technique.</p>
+<div style="border:1px solid #f5c45140;border-radius:24px;background:radial-gradient(700px 400px at 70% 40%,#f5c45110,transparent),#0b0f1d;box-shadow:0 40px 100px #000a;display:flex;flex-wrap:wrap;overflow:hidden">
+
+<div class="demo-gauche" style="flex:1 1 400px;min-width:0;min-height:640px;padding:26px;border-right:1px solid #ffffff10;display:flex;flex-direction:column;gap:14px">
+<div style="align-self:flex-end;max-width:88%;background:#1c2340;border:1px solid #8f7cff40;border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:15px;line-height:1.5;min-height:22px">{{tape}}<span class="curseur" style="display:{{curseur}}">▍</span></div>
+<sc-if value="{{reflechit}}" hint-placeholder-val="{{ false }}"><div class="monte" style="display:flex;align-items:center;gap:10px;color:#a3abbd;font-size:14px"><span class="orbe-lead">✦</span>Le Lead réfléchit<span class="points"><i>.</i><i>.</i><i>.</i></span></div></sc-if>
+<sc-if value="{{aReflechi}}" hint-placeholder-val="{{ false }}"><div class="monte">
+<button onClick="{{basculerReflexion}}" style="background:none;border:0;padding:4px 0;color:#8d95aa;font:inherit;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px">✦ Le Lead a réfléchi 4 s <span style="display:inline-block;transition:transform .25s;transform:rotate({{rotReflexion}}deg)">›</span></button>
+<sc-if value="{{reflexionOuverte}}" hint-placeholder-val="{{ false }}"><div class="monte" style="border-left:2px solid #f5c45155;padding:4px 0 4px 12px;color:#8d95aa;font-size:13px;line-height:1.6;font-style:italic">Un obby marche mieux en trois zones de difficulté croissante, avec un point de passage tous les quelques sauts. La boutique doit rester juste : un premier boost à portée après une partie. Je lis dans le Cerveau les notes sur le rythme des sauts et les prix des boosts, puis je répartis : plan à l'Architecte, parcours au Scenic, code au Builder, écran au Frame, sons au Son, essais au Playtest, relecture au Juge.</div></sc-if>
+</div></sc-if>
+<sc-for list="{{lignes}}" as="l" hint-placeholder-count="2"><div class="monte" style="display:flex;gap:10px;font-size:14.5px;line-height:1.5"><span class="orbe-lead">✦</span><span style="color:#dfe3ee">{{l.texte}}</span></div></sc-for>
+<div style="margin-top:4px;display:grid;gap:8px">
+<sc-for list="{{taches}}" as="k" hint-placeholder-count="3"><div class="monte" style="border:1px solid #ffffff12;border-radius:12px;padding:10px 12px;background:#0f1428">
+<button onClick="{{k.basculer}}" title="Voir le détail technique" style="all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-height:28px"><span style="width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:{{k.fond}};color:#0b0f1d;font-weight:800">{{k.ico}}</span><b style="font-weight:600">{{k.nom}}</b><span style="margin-left:auto;color:{{k.couleurEtat}};font-size:12.5px">{{k.etat}}</span><span style="color:#69718a;display:inline-block;transition:transform .25s;transform:rotate({{k.rot}}deg)">›</span></button>
+<sc-if value="{{k.ouvert}}" hint-placeholder-val="{{ false }}"><div class="monte" style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#070a14;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;color:#9aa3b8"><sc-for list="{{k.details}}" as="d" hint-placeholder-count="2"><div>{{d.ligne}}</div></sc-for></div></sc-if>
+<div style="height:4px;border-radius:4px;background:#ffffff10;margin-top:8px;overflow:hidden"><div style="height:100%;width:{{k.pct}}%;background:{{k.barre}};border-radius:4px;transition:width .3s linear"></div></div>
+</div></sc-for>
+</div>
+<sc-if value="{{fini}}" hint-placeholder-val="{{ false }}"><div class="monte" style="margin-top:4px;border:1px solid #5fd38d66;background:#5fd38d14;border-radius:14px;padding:12px 14px;font-size:14.5px;color:#c9f5da">✓ Ton jeu est prêt à essayer. Le Juge a tout validé, il t'attend dans ta Review.</div></sc-if>
+</div>
+
+<div class="demo-droite" style="flex:1 1 440px;min-width:0;padding:22px;display:flex;flex-direction:column;align-items:center">
+<div class="constellation" style="position:relative;width:440px;height:420px">
+<svg width="440" height="420" viewBox="0 0 440 420" aria-hidden="true" style="position:absolute;inset:0;overflow:visible">
+<sc-for list="{{liens}}" as="l" hint-placeholder-count="0"><path data-gd="{{l.d}}" fill="none" stroke="{{l.couleur}}" stroke-width="{{l.largeur}}" stroke-opacity="{{l.opacite}}" stroke-dasharray="{{l.tirets}}" style="transition:stroke-opacity .35s,stroke-width .35s"></path></sc-for>
+<sc-for list="{{flux}}" as="f" hint-placeholder-count="0"><path class="flux-trait" data-gd="{{f.d}}" fill="none" stroke="{{f.couleur}}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 18"></path></sc-for>
+</svg>
+<sc-for list="{{comete}}" as="c" hint-placeholder-count="0"><div class="comete" style="offset-path:path('{{c.d}}')"><svg class="groom-svg" width="34" height="44" viewBox="-20 -31 40 52" aria-hidden="true"><defs><radialGradient id="gLaiton" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c4"></stop><stop offset=".45" stop-color="#e0a945"></stop><stop offset="1" stop-color="#7a4e17"></stop></radialGradient><radialGradient id="gFeu" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#fff3cf"></stop><stop offset=".5" stop-color="#f5c451" stop-opacity=".5"></stop><stop offset="1" stop-color="#f5c451" stop-opacity="0"></stop></radialGradient></defs><ellipse class="groom-feu" cx="0" cy="13" rx="6" ry="9" fill="url(#gFeu)"></ellipse><path d="M2 -11 Q4 -16 3.5 -19" stroke="#c9963b" stroke-width="1.2" fill="none"></path><circle cx="3.5" cy="-19.5" r="2.2" fill="#ffe9a8"></circle><circle cx="0" cy="0" r="11" fill="url(#gLaiton)"></circle><path d="M-5.5 -8.6 L5.5 -8.6 L4.6 -12.3 L-4.6 -12.3 Z" fill="#9e2b35"></path><rect x="-5.5" y="-9.5" width="11" height="1.1" fill="#f5c451"></rect><ellipse cx="0" cy="-1.3" rx="7.2" ry="4.6" fill="#121829"></ellipse><ellipse class="groom-oeil" cx="-2.8" cy="-1.3" rx="1.2" ry="1.7" fill="#ffcf6b"></ellipse><ellipse class="groom-oeil" cx="2.8" cy="-1.3" rx="1.2" ry="1.7" fill="#ffcf6b"></ellipse><path d="M0 4.6 L-3.5 3.1 L-3.5 6.4 Z M0 4.6 L3.5 3.1 L3.5 6.4 Z" fill="#f5c451"></path><g transform="translate(0 13)"><rect x="-7" y="-2.6" width="14" height="5.2" fill="#f3e3bd"></rect><circle cx="-7" cy="0" r="2.8" fill="#d8c18e"></circle><circle cx="7" cy="0" r="2.8" fill="#d8c18e"></circle><rect x="-.7" y="-2.8" width="1.4" height="5.6" fill="#b8323e"></rect></g></svg></div></sc-for>
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="10">
+<div onMouseEnter="{{a.entrer}}" onMouseLeave="{{sortir}}" style="position:absolute;left:{{a.x}}px;top:{{a.y}}px;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:{{a.couleur}};background:#0f1428;border:2px solid {{a.bord}};box-shadow:{{a.lueur}};transition:box-shadow .4s,border-color .4s,transform .4s,opacity .35s;transform:scale({{a.echelle}});opacity:{{a.opacite}};cursor:default">{{a.ico}}</div>
+<div style="position:absolute;left:{{a.x}}px;top:{{a.ly}}px;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:{{a.couleurNom}};white-space:nowrap;font-weight:600;opacity:{{a.opacite}};transition:opacity .35s">{{a.nomAff}}</div>
+</sc-for>
+<sc-if value="{{fiche}}" hint-placeholder-val="{{ false }}"><div class="monte" style="position:absolute;left:{{ficheX}}px;top:{{ficheY}}px;width:210px;padding:10px 12px;border-radius:12px;background:#0e1220f2;border:1px solid {{ficheCouleur}};box-shadow:0 12px 30px #000a;pointer-events:none;z-index:3"><b style="color:{{ficheCouleur}};font-size:13.5px">{{ficheNom}}</b><div style="color:#c3c9d8;font-size:12.5px;line-height:1.45;margin-top:2px">{{ficheRole}}</div><div style="color:#ffe3a1;font-size:12px;margin-top:4px">{{ficheEtat}}</div></div></sc-if>
+<div class="{{classeLead}}" style="position:absolute;left:220px;top:210px;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#2a1b00;background:radial-gradient(circle at 35% 30%,#ffe9b0,#f5c451 55%,#c98a1f);box-shadow:0 0 40px #f5c45188">✦</div>
+</div>
+<div style="width:100%;margin-top:6px">
+<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8d95aa;margin-bottom:8px;font-weight:600">Lu dans le Cerveau</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;min-height:34px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="2"><span class="note-brille" style="font-size:13px;padding:6px 11px;border-radius:20px;border:1px solid #f5c45155;background:#f5c45112;color:#ffe3a1">{{n.texte}}</span></sc-for>
+</div>
+<div style="display:flex;gap:18px;margin-top:14px;color:#8d95aa;font-size:13px"><span>⏱ {{chrono}}</span><span>{{compteAgents}}</span><span>{{compteNotes}}</span></div>
+</div>
+</div>
+
+</div>
+</template><noscript><p style="color:#a3abbd">Active JavaScript pour voir la démonstration animée.</p></noscript></div></section>
+
+<section id="marche" style="max-width:1200px;margin:0 auto;padding:110px 24px 40px">
+<div style="color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px">Comment ça marche</div>
+<h2 style="font-family:Fraunces,serif;font-size:44px;font-weight:650;margin:0 0 40px;max-width:720px;line-height:1.1">De l'idée au jeu, en trois étapes.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div class="carte" style="border:1px solid #ffffff14;border-radius:20px;padding:28px;background:#0d1222;transition:transform .3s,border-color .3s">
+<div style="font-family:Fraunces,serif;font-size:48px;color:#f5c451;line-height:1">1</div>
+<h3 style="font-size:20px;margin:14px 0 8px">Installe le studio</h3>
+<p style="color:#a3abbd;line-height:1.6;margin:0">Télécharge l'installateur et lance-le. Si Windows affiche « Windows a protégé votre ordinateur », clique sur Informations complémentaires, puis Exécuter quand même.</p>
+</div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:20px;padding:28px;background:#0d1222;transition:transform .3s,border-color .3s">
+<div style="font-family:Fraunces,serif;font-size:48px;color:#f5c451;line-height:1">2</div>
+<h3 style="font-size:20px;margin:14px 0 8px">Clique sur « Tout préparer »</h3>
+<p style="color:#a3abbd;line-height:1.6;margin:0">Le studio installe et branche ce qui manque, dans l'ordre. Tu n'as qu'à te connecter à ton compte Claude et ouvrir Roblox Studio.</p>
+</div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:20px;padding:28px;background:#0d1222;transition:transform .3s,border-color .3s">
+<div style="font-family:Fraunces,serif;font-size:48px;color:#f5c451;line-height:1">3</div>
+<h3 style="font-size:20px;margin:14px 0 8px">Demande ton premier jeu</h3>
+<p style="color:#a3abbd;line-height:1.6;margin:0">« Un jeu où je collecte des pièces et j'achète de la vitesse. » Le Lead fait un plan, répartit le travail, et te montre le résultat à valider.</p>
+</div>
+</div>
+</section>
+
+<section id="equipe" style="max-width:1200px;margin:0 auto;padding:90px 24px 40px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 380px;min-width:0">
+<div style="color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px">L'équipe</div>
+<h2 style="font-family:Fraunces,serif;font-size:44px;font-weight:650;margin:0 0 18px;line-height:1.1">Alfred t'accueille. Le Lead fait travailler l'équipe.</h2>
+<p style="color:#a3abbd;font-size:17px;line-height:1.65;margin:0 0 14px">Alfred, ton majordome, te répond à l'écrit ou à voix haute, te prévient de ce qui se passe et s'occupe de ton PC, toujours avec ton accord.</p>
+<p style="color:#a3abbd;font-size:17px;line-height:1.65;margin:0">Le Lead comprend ta demande, cherche dans le Cerveau, fait un plan et confie chaque morceau au bon spécialiste.</p>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;justify-content:center">
+<img class="flotte" src="images/alfred.jpg" alt="Alfred, l'orbe doré au nœud papillon" style="width:min(460px,100%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 46%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 46%,transparent 70%)">
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:48px">
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#7aa2ff;font-size:22px">◇</div><b style="display:block;margin:8px 0 4px">Architecte</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">L'idée du jeu, le plan, l'économie et les prix.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#a3e635;font-size:22px">✧</div><b style="display:block;margin:8px 0 4px">Éclaireur</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Les recherches quand l'équipe bloque, et les tendances.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#5fd38d;font-size:22px">▲</div><b style="display:block;margin:8px 0 4px">Scenic</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">La carte, le terrain, la lumière et les décors.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#c084fc;font-size:22px">▣</div><b style="display:block;margin:8px 0 4px">Frame</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Les menus, la boutique, les écrans, lisibles sur téléphone.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#ff5fa2;font-size:22px">✺</div><b style="display:block;margin:8px 0 4px">VFX</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Les effets, les sorts, les animations et la caméra.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#4fd1d9;font-size:22px">♪</div><b style="display:block;margin:8px 0 4px">Son</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Les bruitages, les musiques et les ambiances.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#ff8a4c;font-size:22px">⚒</div><b style="display:block;margin:8px 0 4px">Builder</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Le code, les sauvegardes, et la construction dans Studio.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#facc15;font-size:22px">▶</div><b style="display:block;margin:8px 0 4px">Playtest</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Les essais en jeu, sur ordinateur et téléphone.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#f97316;font-size:22px">✉</div><b style="display:block;margin:8px 0 4px">Publication</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">La page du jeu, l'icône et les mises à jour.</span></div>
+<div class="carte" style="border:1px solid #ffffff14;border-radius:16px;padding:18px;background:#0d1222;transition:transform .3s,border-color .3s"><div style="color:#e5e7eb;font-size:22px">⚖</div><b style="display:block;margin:8px 0 4px">Juge</b><span style="color:#a3abbd;font-size:14px;line-height:1.5">Un regard neuf qui valide ou refuse le travail des autres.</span></div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:90px 24px 40px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 520px;min-width:0;border-radius:18px;overflow:hidden;border:1px solid #ffffff1a;box-shadow:0 30px 80px #0009"><img src="images/capture-alfred.jpg" alt="La page d'Alfred dans Studio Cerveau" style="display:block;width:100%;height:auto"></div>
+<div style="flex:1 1 360px;min-width:0;display:grid;gap:18px">
+<div><b style="font-size:18px">Le Cerveau</b><p style="color:#a3abbd;line-height:1.6;margin:6px 0 0">Plus de 1 200 notes de savoir-faire Roblox, que tes agents relisent avant de travailler. Il apprend de ce que tu valides.</p></div>
+<div><b style="font-size:18px">Tu restes aux commandes</b><p style="color:#a3abbd;line-height:1.6;margin:6px 0 0">En mode Préparer, l'équipe lit et propose sans rien toucher. En Construire, elle modifie ton jeu. Ce qui compte passe par la Review, pour que tu valides.</p></div>
+<div><b style="font-size:18px">Tes données restent chez toi</b><p style="color:#a3abbd;line-height:1.6;margin:6px 0 0">Tes jeux, tes réglages et tes conversations restent sur ton PC. Tes clés sont chiffrées avec ton compte Windows.</p></div>
+<div><b style="font-size:18px">Toujours à jour</b><p style="color:#a3abbd;line-height:1.6;margin:6px 0 0">Les mises à jour s'installent toutes seules, après une sauvegarde automatique de tes données.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prix" class="fond-or" style="margin-top:80px;padding:100px 24px;position:relative">
+<div style="position:absolute;inset:0;background:#070a14d9"></div>
+<div style="position:relative;max-width:1000px;margin:0 auto">
+<div style="text-align:center;color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px">Prix</div>
+<h2 style="text-align:center;font-family:Fraunces,serif;font-size:44px;font-weight:650;margin:0 0 14px">Essaie gratuitement. Abonne-toi si tu aimes.</h2>
+<p style="text-align:center;color:#a3abbd;font-size:17px;margin:0 auto 44px;max-width:620px">Un prix doux, pour que le plus de monde possible puisse créer. Sans engagement.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px">
+<div style="border:1px solid #ffffff1f;border-radius:24px;padding:34px;background:#0d1222f2">
+<b style="font-size:20px">Démo</b>
+<div style="margin:14px 0 4px"><span style="font-size:48px;font-weight:800">0 €</span></div>
+<div style="color:#8d95aa;font-size:14px;margin-bottom:22px">Pour découvrir, sans carte</div>
+<div style="display:grid;gap:10px;color:#c3c9d8;line-height:1.5"><span>✓ Toutes les pages à visiter</span><span>✓ 3 demandes offertes au Lead</span><span>✓ 10 messages offerts à Alfred</span><span>✓ La voix d'Alfred</span></div>
+<a href="https://github.com/cerveau-partage/studio-cerveau/releases/latest" style="display:block;text-align:center;margin-top:28px;border:1px solid #ffffff33;color:#eceef4;padding:15px;border-radius:14px;font-weight:600">Télécharger la démo</a>
+</div>
+<div style="border:1px solid #f5c451aa;border-radius:24px;padding:34px;background:linear-gradient(160deg,#1a1830f2,#0d1222f2);box-shadow:0 0 60px #f5c45126;position:relative">
+<span style="position:absolute;top:-13px;left:34px;background:#f5c451;color:#2a1b00;font-size:12px;font-weight:800;padding:5px 12px;border-radius:20px;letter-spacing:.04em">STUDIO CERVEAU PRO</span>
+<b style="font-size:20px">Tout, sans limite</b>
+<div style="margin:14px 0 4px"><span style="font-size:48px;font-weight:800">4,99 €</span><span style="color:#a3abbd;font-size:18px"> / mois</span></div>
+<div style="color:#8d95aa;font-size:14px;margin-bottom:22px">Tu arrêtes quand tu veux, en deux clics</div>
+<div style="display:grid;gap:10px;color:#e3e6ef;line-height:1.5"><span>✓ Le Lead et ses dix agents, sans compteur</span><span>✓ Alfred sans limite de messages</span><span>✓ Les packs réservés aux abonnés</span><span>✓ Toutes les mises à jour</span><span>✓ Sur deux PC</span></div>
+<a class="cta-or" href="https://buy.polar.sh/polar_cl_RwmWTb6iKplAPT6u2pvYBvVST6eelfcr8iZFj0I2nRZ" style="display:block;text-align:center;margin-top:28px;background:linear-gradient(135deg,#ffe3a1,#f5c451 45%,#e9a93a);color:#2a1b00;padding:16px;border-radius:14px;font-weight:750;font-size:17px;transition:transform .25s,box-shadow .25s">S'abonner →</a>
+<div style="text-align:center;color:#8d95aa;font-size:13px;margin-top:10px">Paiement sécurisé par Polar</div>
+</div>
+</div>
+<p style="text-align:center;color:#8d95aa;font-size:14px;margin:30px auto 0;max-width:700px">À savoir : le Lead et les agents travaillent avec ton propre compte Claude, un abonnement à part chez Anthropic.</p>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:90px 24px 30px">
+<h2 style="font-family:Fraunces,serif;font-size:36px;font-weight:650;margin:0 0 26px">Ce qu'il te faut</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<div style="border:1px solid #ffffff14;border-radius:16px;padding:22px;background:#0d1222"><b>Un PC sous Windows 10 ou 11</b><p style="color:#a3abbd;margin:6px 0 0;line-height:1.5">Environ 150 Mo pour l'installation.</p></div>
+<div style="border:1px solid #ffffff14;border-radius:16px;padding:22px;background:#0d1222"><b>Un compte Claude</b><p style="color:#a3abbd;margin:6px 0 0;line-height:1.5">C'est lui qui fait réfléchir l'équipe. Il s'abonne à part, chez Anthropic.</p></div>
+<div style="border:1px solid #ffffff14;border-radius:16px;padding:22px;background:#0d1222"><b>Roblox Studio</b><p style="color:#a3abbd;margin:6px 0 0;line-height:1.5">Gratuit. Le studio t'aide à l'installer et à le brancher.</p></div>
+</div>
+</section>
+
+<section id="faq" style="max-width:860px;margin:0 auto;padding:80px 24px 100px">
+<h2 style="font-family:Fraunces,serif;font-size:44px;font-weight:650;margin:0 0 30px;text-align:center">Questions</h2>
+<div style="display:grid;gap:10px">
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">Faut-il savoir coder ?<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">Non. Tu décris ce que tu veux avec tes mots, l'équipe s'occupe du code. Si tu codes, tu peux tout relire et reprendre la main.</p></details>
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">Pourquoi faut-il un compte Claude ?<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">Les agents réfléchissent avec Claude, l'IA d'Anthropic. Studio Cerveau les organise, leur donne le savoir du Cerveau et les branche à Roblox Studio. Ton compte Claude est à toi, et s'abonne à part.</p></details>
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">Windows dit « Windows a protégé votre ordinateur »<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">C'est normal pour une petite application indépendante qui n'est pas encore connue de Windows. Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p></details>
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">Où est ma clé après l'abonnement ?<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">Juste après le paiement, Polar t'envoie un e-mail avec le lien de ton espace client. Ta clé y est, avec un bouton pour la copier. Dans le studio, clique sur la pastille « Démo » en haut, colle la clé, et tout s'ouvre.</p></details>
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">On m'a offert un code, comment je fais ?<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">Ouvre le lien qu'on t'a donné avec le code, colle-le dans « code promo » : le prix passe à 0 €. Ensuite, c'est comme un abonnement : ta clé t'attend dans ton espace client.</p></details>
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">Comment j'arrête mon abonnement ?<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">Dans ton <a href="https://polar.sh/studiocerveau/portal">espace client</a>, en deux clics. Tu gardes l'accès jusqu'à la fin du mois payé, et tes données restent sur ton PC.</p></details>
+<details style="border:1px solid #ffffff17;border-radius:14px;padding:18px 22px;background:#0d1222"><summary style="display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;min-height:28px">Sur combien de PC ?<span class="chev" style="margin-left:auto;color:#f5c451;font-size:22px;transition:transform .25s">+</span></summary><p style="color:#a3abbd;line-height:1.65;margin:12px 0 0">Ta clé marche sur deux PC. Pour changer de PC, retire-la de l'ancien dans Réglages → L'application.</p></details>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:0 24px 90px">
+<div style="border-radius:28px;padding:56px 32px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,#f5c45126,transparent),#0d1222;border:1px solid #f5c45140">
+<img class="flotte" src="images/icone-or.png" alt="" style="width:84px;height:84px;border-radius:20px">
+<h2 style="font-family:Fraunces,serif;font-size:40px;font-weight:650;margin:18px 0 12px">Ton prochain jeu commence ici.</h2>
+<p style="color:#a3abbd;font-size:17px;margin:0 0 28px">Télécharge la démo, et demande ton premier jeu ce soir.</p>
+<a class="cta-or" href="https://github.com/cerveau-partage/studio-cerveau/releases/latest" style="display:inline-block;background:linear-gradient(135deg,#ffe3a1,#f5c451 45%,#e9a93a);color:#2a1b00;font-weight:750;padding:17px 30px;border-radius:16px;font-size:17px;box-shadow:0 12px 34px #f5c45150;transition:transform .25s,box-shadow .25s">Télécharger Studio Cerveau →</a>
+</div>
+</section>
+
+<footer style="border-top:1px solid #ffffff12;padding:30px 24px 40px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:center;color:#8d95aa;font-size:14px">
+<span>Studio Cerveau · fait avec soin par un créateur indépendant</span>
+<span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:18px"><a href="https://polar.sh/studiocerveau/portal">Gérer mon abonnement</a><a href="https://github.com/cerveau-partage/studio-cerveau/releases">Toutes les versions</a></span>
+<span style="flex-basis:100%;font-size:13px;color:#69718a">Studio Cerveau n'est ni affilié à Roblox Corporation ni à Anthropic. Roblox et Claude sont des marques de leurs propriétaires.</span>
+</div>
+</footer>
+
+</div>
+<script type="text/plain" id="logique-demo">
+const DEMANDE = "Fais-moi un obby avec des pièces à ramasser et une boutique de vitesse.";
+const AGENTS = [
+  ["architecte","Architecte","◇","#7aa2ff"],["eclaireur","Éclaireur","✧","#a3e635"],["scenic","Scenic","▲","#5fd38d"],
+  ["frame","Frame","▣","#c084fc"],["vfx","VFX","✺","#ff5fa2"],["son","Son","♪","#4fd1d9"],["builder","Builder","⚒","#ff8a4c"],
+  ["playtest","Playtest","▶","#facc15"],["publication","Publication","✉","#f97316"],["juge","Juge","⚖","#e5e7eb"]];
+const TACHES = [
+  ["architecte","Plan du jeu et prix de la boutique",62,34],["scenic","Parcours en trois zones",80,46],
+  ["builder","Pièces, sauvegarde et boutique",96,52],["frame","Écran de la boutique",112,36],
+  ["son","Bruit des pièces et musique",124,28],["playtest","Essais sur ordinateur et téléphone",150,34],["juge","Relecture et validation",186,22]];
+const DETAILS = {
+  architecte: ["lit Cerveau/Économie/prix-des-boosts.md", "boost ×1,5 = 25 pièces · ×2 = 60 pièces", "rend son plan au Lead (412 mots)"],
+  scenic: ["crée Workspace/Zone1, Zone2, Zone3", "Lighting.ClockTime = 17.2 · Atmosphere", "12 points de passage (Checkpoints)"],
+  builder: ["écrit ServerScriptService/Pieces.server.lua", "sauvegarde : DataStoreService · UpdateAsync", "achat vérifié côté serveur (RemoteFunction)"],
+  frame: ["crée StarterGui/Boutique (ScreenGui)", "boutons de 44 px minimum", "aperçu téléphone 390 × 844"],
+  son: ["SoundService/Piece : son libre de droits", "musique d'ambiance en boucle, volume 0,4"],
+  playtest: ["Play : 2 joueurs simulés", "console : 0 erreur · 60 images/s", "capture : zone 3 sur téléphone"],
+  juge: ["grille : jouabilité, sécurité, téléphone", "verdict : validé ✓"]};
+const NOTES = [[70,"Obby : le rythme des sauts"],[88,"Boutique : prix des boosts"],[104,"Sauvegarder les pièces"],[118,"Boutons faciles sur téléphone"]];
+const LIGNES = [[50,"Je fais un plan : un parcours en trois zones, des pièces à ramasser, une boutique de vitesse."],[58,"Je confie chaque morceau au bon agent."]];
+const FIN = 210, BOUCLE = 260;
+const ROLES = {architecte:"L'idée du jeu, le plan, l'économie",eclaireur:"Les recherches quand l'équipe bloque",scenic:"La carte, le terrain, la lumière",frame:"Les menus et les écrans",vfx:"Les effets et les animations",son:"Les bruitages et les musiques",builder:"Le code, et la construction dans Studio",playtest:"Les essais en jeu",publication:"La page du jeu et les mises à jour",juge:"Le regard neuf qui valide"};
+const LIENS_EQUIPE = [["architecte","builder"],["scenic","builder"],["frame","builder"],["builder","playtest"],["playtest","juge"],["vfx","scenic"],["son","scenic"],["eclaireur","architecte"],["publication","juge"]];
+function courbe(p, q, k) { const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y;
+  return `M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${(mx - dy * k).toFixed(1)} ${(my + dx * k).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }
+class Component extends DCLogic {
+  componentDidMount() {
+    this.calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+    this.demarrer = () => { clearInterval(this.minuteur); if (this.calme && this.calme.matches) { this.setState({ t: FIN + 10 }); return; }
+      this.minuteur = setInterval(() => this.setState({ t: ((this.state.t || 0) + 1) % BOUCLE }), 110); };
+    this.demarrer(); if (this.calme && this.calme.addEventListener) this.calme.addEventListener('change', this.demarrer);
+  }
+  componentWillUnmount() { clearInterval(this.minuteur); if (this.calme && this.calme.removeEventListener) this.calme.removeEventListener('change', this.demarrer); }
+  renderVals() {
+    const t = this.state.t ?? (FIN + 10);
+    const n = Math.min(DEMANDE.length, Math.floor(t * 1.8));
+    const etats = {};
+    TACHES.forEach(([id, , debut, duree]) => { if (t >= debut) etats[id] = t >= debut + duree ? 'fini' : 'actif'; });
+    const sv = this.state.survol || null, LEAD = { x: 220, y: 210 }, pos = {};
+    AGENTS.forEach(([id], i) => { const rad = (-90 + i * 36 + ((i % 3) - 1) * 4) * Math.PI / 180, r = i % 2 ? 150 : 182; pos[id] = { x: 220 + r * Math.cos(rad), y: 210 + r * Math.sin(rad) * 0.98, s: Math.sin(rad) }; });
+    const lie = (a, b) => sv && (a === sv || b === sv);
+    const agents = AGENTS.map(([id, nom, ico, couleur]) => {
+      const p = pos[id], e = etats[id], estLie = !sv || sv === id || LIENS_EQUIPE.some(([a, b]) => (a === sv && b === id) || (b === sv && a === id));
+      return { x: p.x, y: p.y, ly: p.y + (p.s >= -0.2 ? 34 : -46), ico, couleur, nomAff: nom,
+        bord: e === 'actif' || sv === id ? couleur : e === 'fini' ? '#5fd38d' : '#ffffff22',
+        lueur: e === 'actif' || sv === id ? `0 0 28px ${couleur}aa` : 'none', echelle: e === 'actif' || sv === id ? 1.12 : 1,
+        couleurNom: e || sv === id ? '#dfe3ee' : '#69718a', opacite: estLie ? 1 : 0.35,
+        entrer: () => this.setState({ survol: id }) };
+    });
+    const coul = Object.fromEntries(AGENTS.map((a) => [a[0], a[3]]));
+    const liens = AGENTS.map(([id]) => { const e = etats[id], on = e === 'actif' || lie('lead', id) || sv === id;
+      return { d: courbe(LEAD, pos[id], 0.16), couleur: on ? coul[id] : e === 'fini' ? '#5fd38d' : '#ffffff', largeur: on ? 1.4 : 0.9,
+        opacite: sv && !on ? 0.05 : on ? 0.75 : e === 'fini' ? 0.35 : 0.12, tirets: '' }; })
+      .concat(LIENS_EQUIPE.map(([a, b]) => { const on = lie(a, b);
+        return { d: courbe(pos[a], pos[b], 0.3), couleur: on ? '#ffe3a1' : '#ffffff', largeur: on ? 1.3 : 0.8, opacite: on ? 0.8 : sv ? 0.03 : 0.07, tirets: on ? '' : '2 6' }; }));
+    const actifsIds = AGENTS.filter(([id]) => etats[id] === 'actif').map(([id]) => id);
+    const flux = actifsIds.map((id) => ({ d: courbe(LEAD, pos[id], 0.16), couleur: coul[id] }));
+    const comete = actifsIds.map((id) => ({ d: courbe(LEAD, pos[id], 0.16), couleur: coul[id] }));
+    const fa = sv ? AGENTS.find((a) => a[0] === sv) : null, fp = sv ? pos[sv] : null;
+    const ouverts = this.state.ouverts || {};
+    const taches = TACHES.filter(([, , debut]) => t >= debut).map(([id, nom, debut, duree]) => {
+      const a = AGENTS.find((x) => x[0] === id), pct = Math.min(100, Math.round(100 * (t - debut) / duree)), fini = pct >= 100;
+      return { nom, ico: a[2], fond: a[3], pct, barre: fini ? '#5fd38d' : `linear-gradient(90deg,${a[3]},#f5c451)`,
+        ouvert: !!ouverts[id], rot: ouverts[id] ? 90 : 0, details: (DETAILS[id] || []).map((ligne) => ({ ligne })),
+        basculer: () => this.setState({ ouverts: { ...(this.state.ouverts || {}), [id]: !ouverts[id] } }),
+        etat: fini ? '✓ fini' : `${a[1]} · ${pct} %`, couleurEtat: fini ? '#5fd38d' : '#a3abbd' };
+    });
+    const notes = NOTES.filter(([d]) => t >= d).map(([, texte]) => ({ texte }));
+    const actifs = Object.values(etats).filter((x) => x === 'actif').length;
+    const s = Math.floor(Math.max(0, t - 40) * 0.65);
+    return {
+      tape: DEMANDE.slice(0, n), curseur: n < DEMANDE.length ? 'inline' : 'none',
+      reflechit: t >= 40 && t < 50, aReflechi: t >= 50,
+      reflexionOuverte: !!this.state.reflexion, rotReflexion: this.state.reflexion ? 90 : 0,
+      basculerReflexion: () => this.setState({ reflexion: !this.state.reflexion }), lignes: LIGNES.filter(([d]) => t >= d).map(([, texte]) => ({ texte })),
+      taches, agents, liens, flux, comete, notes, fini: t >= FIN,
+      sortir: () => this.setState({ survol: null }),
+      fiche: !!fa, ficheNom: fa ? fa[1] : '', ficheRole: sv ? ROLES[sv] : '', ficheCouleur: fa ? fa[3] : '#f5c451',
+      ficheEtat: sv ? (etats[sv] === 'actif' ? 'En ce moment : au travail' : etats[sv] === 'fini' ? 'A fini ✓' : 'Au repos') : '',
+      ficheX: fp ? Math.min(Math.max(fp.x + 34, 4), 226) : 0, ficheY: fp ? Math.min(Math.max(fp.y - 30, 4), 340) : 0,
+      classeLead: t >= 40 && t < FIN ? 'lead-pulse' : '',
+      chrono: `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}`,
+      compteAgents: t >= FIN ? `${TACHES.length} agents ont travaillé` : `${actifs} agent${actifs > 1 ? 's' : ''} au travail`,
+      compteNotes: `${notes.length} note${notes.length > 1 ? 's' : ''} du Cerveau`
+    };
+  }
+}
+</script>
+<script src="ilots.js" defer></script>
+</body>
+</html>
