@@ -103,5 +103,11 @@ header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-
 </footer>
 </div>
 
+<script>/* « Télécharger » mène tout droit à l'installateur de la dernière version (pas à la page GitHub avec deux fichiers). */
+(function(){var p="https://github.com/cerveau-partage/studio-cerveau/releases/latest";
+fetch("https://api.github.com/repos/cerveau-partage/studio-cerveau/releases/latest").then(function(r){return r.json()}).then(function(d){
+var a=(d.assets||[]).filter(function(x){return /installer/i.test(x.name)})[0]; if(!a) return;
+document.querySelectorAll('a[href="'+p+'"]').forEach(function(l){l.href=a.browser_download_url; l.setAttribute("download","");});
+}).catch(function(){});})();</script>
 </body>
 </html>
