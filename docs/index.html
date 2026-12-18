@@ -41,19 +41,13 @@ details[open] .chev{transform:rotate(45deg)}
 @keyframes point{0%,100%{opacity:.2}50%{opacity:1}}
 .flux-trait{animation:fluxTrait 1.2s linear infinite}
 @keyframes fluxTrait{to{stroke-dashoffset:-24}}
-.comete{position:absolute;left:0;top:0;width:34px;height:44px;margin:-26px 0 0 -17px;offset-rotate:0deg;offset-anchor:50% 60%;animation:comete 2.8s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 0 8px #f5c45166);z-index:2}
+.comete{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;offset-rotate:0deg;offset-anchor:50% 50%;animation:comete 2.8s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 0 8px #f5c45166);z-index:2}
 @keyframes comete{from{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}to{offset-distance:100%;opacity:0}}
-.groom-svg{animation:groomBob .7s ease-in-out infinite alternate}
-@keyframes groomBob{to{transform:translateY(-3px) rotate(4deg)}}
-.groom-feu{animation:groomFeu .12s linear infinite alternate;transform-origin:0 6px}
-@keyframes groomFeu{to{transform:scaleY(.75)}}
-.groom-oeil{animation:groomCligne 4.2s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes groomCligne{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
 .lead-pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 70px #f5c451cc;transform:scale(1.06)}}
 .note-brille{animation:noteb 1.4s ease-out both}
 @keyframes noteb{from{opacity:0;transform:scale(.8);box-shadow:0 0 0 #f5c451}40%{box-shadow:0 0 26px #f5c451aa}to{box-shadow:0 0 0 #f5c45100}}
-@media (prefers-reduced-motion:reduce){.curseur,.points i,.flux-trait,.comete,.lead-pulse,.note-brille,.groom-svg,.groom-feu,.groom-oeil{animation:none}.comete{display:none}}
+@media (prefers-reduced-motion:reduce){.curseur,.points i,.flux-trait,.comete,.lead-pulse,.note-brille{animation:none}.comete{display:none}}
 </style>
 <style>html{scroll-behavior:smooth}body{overflow-x:hidden}img{max-width:100%}
 @media (max-width:600px){.demo-gauche{min-height:420px!important}.constellation{zoom:.74}.demo-droite{padding:14px!important}
@@ -125,7 +119,7 @@ header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-
 <sc-for list="{{liens}}" as="l" hint-placeholder-count="0"><path data-gd="{{l.d}}" fill="none" stroke="{{l.couleur}}" stroke-width="{{l.largeur}}" stroke-opacity="{{l.opacite}}" stroke-dasharray="{{l.tirets}}" style="transition:stroke-opacity .35s,stroke-width .35s"></path></sc-for>
 <sc-for list="{{flux}}" as="f" hint-placeholder-count="0"><path class="flux-trait" data-gd="{{f.d}}" fill="none" stroke="{{f.couleur}}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 18"></path></sc-for>
 </svg>
-<sc-for list="{{comete}}" as="c" hint-placeholder-count="0"><div class="comete" style="offset-path:path('{{c.d}}')"><svg class="groom-svg" width="34" height="44" viewBox="-20 -31 40 52" aria-hidden="true"><defs><radialGradient id="gLaiton" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c4"></stop><stop offset=".45" stop-color="#e0a945"></stop><stop offset="1" stop-color="#7a4e17"></stop></radialGradient><radialGradient id="gFeu" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#fff3cf"></stop><stop offset=".5" stop-color="#f5c451" stop-opacity=".5"></stop><stop offset="1" stop-color="#f5c451" stop-opacity="0"></stop></radialGradient></defs><ellipse class="groom-feu" cx="0" cy="13" rx="6" ry="9" fill="url(#gFeu)"></ellipse><path d="M2 -11 Q4 -16 3.5 -19" stroke="#c9963b" stroke-width="1.2" fill="none"></path><circle cx="3.5" cy="-19.5" r="2.2" fill="#ffe9a8"></circle><circle cx="0" cy="0" r="11" fill="url(#gLaiton)"></circle><path d="M-5.5 -8.6 L5.5 -8.6 L4.6 -12.3 L-4.6 -12.3 Z" fill="#9e2b35"></path><rect x="-5.5" y="-9.5" width="11" height="1.1" fill="#f5c451"></rect><ellipse cx="0" cy="-1.3" rx="7.2" ry="4.6" fill="#121829"></ellipse><ellipse class="groom-oeil" cx="-2.8" cy="-1.3" rx="1.2" ry="1.7" fill="#ffcf6b"></ellipse><ellipse class="groom-oeil" cx="2.8" cy="-1.3" rx="1.2" ry="1.7" fill="#ffcf6b"></ellipse><path d="M0 4.6 L-3.5 3.1 L-3.5 6.4 Z M0 4.6 L3.5 3.1 L3.5 6.4 Z" fill="#f5c451"></path><g transform="translate(0 13)"><rect x="-7" y="-2.6" width="14" height="5.2" fill="#f3e3bd"></rect><circle cx="-7" cy="0" r="2.8" fill="#d8c18e"></circle><circle cx="7" cy="0" r="2.8" fill="#d8c18e"></circle><rect x="-.7" y="-2.8" width="1.4" height="5.6" fill="#b8323e"></rect></g></svg></div></sc-for>
+<sc-for list="{{comete}}" as="c" hint-placeholder-count="0"><div class="comete" style="offset-path:path('{{c.d}}')"><span style="display:block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff8e6 0,{{c.couleur}} 45%,transparent 72%);box-shadow:0 0 14px 4px {{c.couleur}}"></span></div></sc-for>
 <sc-for list="{{agents}}" as="a" hint-placeholder-count="10">
 <div onMouseEnter="{{a.entrer}}" onMouseLeave="{{sortir}}" style="position:absolute;left:{{a.x}}px;top:{{a.y}}px;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:{{a.couleur}};background:#0f1428;border:2px solid {{a.bord}};box-shadow:{{a.lueur}};transition:box-shadow .4s,border-color .4s,transform .4s,opacity .35s;transform:scale({{a.echelle}});opacity:{{a.opacite}};cursor:default"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path data-gd="{{a.d}}" fill="currentColor"></path></svg></div>
 <div style="position:absolute;left:{{a.x}}px;top:{{a.ly}}px;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:{{a.couleurNom}};white-space:nowrap;font-weight:600;opacity:{{a.opacite}};transition:opacity .35s">{{a.nomAff}}</div>

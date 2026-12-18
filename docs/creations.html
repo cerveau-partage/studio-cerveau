@@ -27,12 +27,9 @@ a{color:#f5c451;text-decoration:none}a:hover{color:#ffe3a1}
 .carte{transition:transform .3s,border-color .3s}.carte:hover{border-color:#f5c45166;transform:translateY(-3px)}
 .flou{filter:blur(4px);user-select:none}
 .chatoie{background:linear-gradient(100deg,#ffffff08 20%,#ffffff18 40%,#ffffff08 60%);background-size:200% 100%;animation:chatoie 2.4s linear infinite}
-.groom-svg{animation:groomBob .7s ease-in-out infinite alternate}.groom-feu{animation:groomFeu .12s linear infinite alternate;transform-origin:0 6px}
-.groom-oeil{animation:groomCligne 4.2s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes brille{to{background-position:-200% 0}}@keyframes reflet{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}}@keyframes chatoie{to{background-position:-200% 0}}
-@keyframes groomBob{to{transform:translateY(-3px) rotate(4deg)}}@keyframes groomFeu{to{transform:scaleY(.75)}}@keyframes groomCligne{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.titre-or,.cta-or::after,.monte,.chatoie,.groom-svg,.groom-feu,.groom-oeil{animation:none}}
+@media (prefers-reduced-motion:reduce){.titre-or,.cta-or::after,.monte,.chatoie{animation:none}}
 </style>
 <style>html{scroll-behavior:smooth}body{overflow-x:hidden}img{max-width:100%}
 @media (max-width:600px){.demo-gauche{min-height:420px!important}.constellation{zoom:.74}.demo-droite{padding:14px!important}
