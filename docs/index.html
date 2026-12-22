@@ -55,6 +55,7 @@ details[open] .chev{transform:rotate(45deg)}
 header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-child{margin-left:auto;padding:8px 14px!important;min-height:38px!important;font-size:14px!important}header nav>div{order:3;width:100%;margin-left:0!important;flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;font-size:14px!important;padding-bottom:2px}}</style>
 <link rel="stylesheet" href="vitrine.css">
 <style>@media (min-width:601px) and (max-width:900px){header nav{gap:12px!important;padding:12px 18px!important;flex-wrap:nowrap!important}header nav>div{gap:14px!important;font-size:14px!important;flex-wrap:nowrap!important}header nav>a:last-child{padding:9px 14px!important;font-size:14px!important}}@media (min-width:601px) and (max-width:760px){header nav>a:first-child span{display:none}}</style>
+<link rel="stylesheet" href="bibliotheque.css">
 </head>
 <body>
 <div style="font-family:Inter,system-ui,sans-serif;color:#eceef4;background:#070a14;min-height:100vh">
@@ -84,6 +85,26 @@ header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-
 </div>
 <div class="v-legende"><p data-page="discuter" class=vu><b>Tu écris, l'équipe s'y met.</b> Commence sur ton PC, continue dans le bus : c'est la même discussion.</p><p data-page="cerveau"><b>1 275 notes de savoir-faire.</b> Tes agents les relisent avant de travailler, et tu peux les lire aussi.</p><p data-page="creer"><b>Décris, l'équipe fabrique.</b> Tu compares les versions et tu gardes celle que tu préfères.</p><p data-page="jeux"><b>Tous tes jeux d'un coup d'œil.</b> Joueurs en ce moment, visites, favoris et avis.</p><p data-page="alfred"><b>Alfred garde un œil sur tout.</b><span class="dev" title="Alfred est encore en développement" style="display:inline-block;vertical-align:middle;margin-left:8px;padding:.28em .62em;border-radius:99px;border:1px solid #f5c45180;background:#2b2210;color:#ffe3a1;font:700 12px/1.1 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap">En dev</span> Il te résume ta journée et passe le vrai travail au Lead.</p></div></div>
 <div class="v-exemple">Vraies pages de l'application, avec des jeux d'exemple.</div>
+</section>
+<section class="b-large b-accueil" id="effets">
+<div class="b-tete"><div class="b-sur">Créé avec Kyodai Brain</div><h2>Des effets et des monstres <span class="titre-or">à couper le souffle.</span></h2><p>Des VFX filmés dans Roblox Studio et des dragons refaits pour nos jeux. Fais-les tourner.</p></div>
+<ul class="b-vfx">
+<li class="grand" style="--c:#ff9a2e"><video muted loop playsinline preload="none" poster="images/biblio/zenith.webp" data-src="images/biblio/zenith.mp4" aria-hidden="true"></video><span>Explosion Zénith</span></li>
+<li class="grand" style="--c:#4fd6c0"><video muted loop playsinline preload="none" poster="images/biblio/magmalith.webp" data-src="images/biblio/magmalith.mp4" aria-hidden="true"></video><span>Révélation secrète</span></li>
+<li style="--c:#ff7a2b"><video muted loop playsinline preload="none" poster="images/biblio/feu.webp" data-src="images/biblio/feu.mp4" aria-hidden="true"></video><span>Aura de feu</span></li>
+<li style="--c:#5fc8ff"><video muted loop playsinline preload="none" poster="images/biblio/galaxie.webp" data-src="images/biblio/galaxie.mp4" aria-hidden="true"></video><span>Aura galaxie</span></li>
+</ul>
+<div class="b-dragons">
+<div class="b-scene" id="b-scene" tabindex="0" role="group" aria-label="Dragon en 3D" style="--c:#f7a52b"><b>Eclipse Wyrm</b><small>Glisse pour le faire tourner</small></div>
+<div class="b-choix">
+<button type="button" aria-pressed="false" data-n="eclipse-wyrm" data-nom="Eclipse Wyrm" style="--c:#f7a52b"><img src="images/biblio/eclipse-wyrm-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Eclipse Wyrm</span></button>
+<button type="button" aria-pressed="false" data-n="crystal-hydra" data-nom="Crystal Hydra" style="--c:#27c4e8"><img src="images/biblio/crystal-hydra-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Crystal Hydra</span></button>
+<button type="button" aria-pressed="false" data-n="nebula-drake" data-nom="Nebula Drake" style="--c:#b45cff"><img src="images/biblio/nebula-drake-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Nebula Drake</span></button>
+<button type="button" aria-pressed="false" data-n="angel-dragon" data-nom="Angel Dragon" style="--c:#f0cf7a"><img src="images/biblio/angel-dragon-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Angel Dragon</span></button>
+<button type="button" aria-pressed="false" data-n="cosmic-leviathan" data-nom="Cosmic Leviathan" style="--c:#5a5cff"><img src="images/biblio/cosmic-leviathan-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Cosmic Leviathan</span></button>
+<button type="button" aria-pressed="false" data-n="glacier-wyrm" data-nom="Glacier Wyrm" style="--c:#7fc4f5"><img src="images/biblio/glacier-wyrm-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Glacier Wyrm</span></button>
+</div></div>
+<div class="b-pied"><a class="b-tout" href="bibliotheque.html">Voir tous les effets et les dragons →</a><button type="button" id="b-pause">Mettre en pause</button></div>
 </section>
 <section id="tout" class="v-large">
 <div class="v-sur">Tout ce qu'il fait</div>
@@ -378,6 +399,7 @@ class Component extends DCLogic {
 <script src="ilots.js" defer></script>
 <script src="points.js" defer></script>
 <script src="vitrine.js" defer></script>
+<script src="bibliotheque.js" defer></script>
 <script>/* « Télécharger » mène tout droit à l'installateur de la dernière version (pas à la page GitHub avec deux fichiers). */
 (function(){var p="https://github.com/cerveau-partage/studio-cerveau/releases/latest";
 fetch("https://api.github.com/repos/cerveau-partage/studio-cerveau/releases/latest").then(function(r){return r.json()}).then(function(d){

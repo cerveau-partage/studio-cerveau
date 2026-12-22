@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bibliothèque — Kyodai Brain</title>
-<meta name="description" content="Le studio range et retrouve tes images, modèles 3D, sons et codes Roblox en un instant.">
+<meta name="description" content="Des effets et des monstres créés avec Kyodai Brain, et une bibliothèque qui range et retrouve tes images, modèles 3D, sons et codes Roblox.">
 <link rel="canonical" href="https://kyodaibrain.com/bibliotheque.html">
 <link rel="icon" href="images/icone-or.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bibliothèque — Kyodai Brain">
-<meta property="og:description" content="Le studio range et retrouve tes images, modèles 3D, sons et codes Roblox en un instant.">
+<meta property="og:description" content="Des effets et des monstres créés avec Kyodai Brain, et une bibliothèque qui range et retrouve tes images, modèles 3D, sons et codes Roblox.">
 <meta property="og:url" content="https://kyodaibrain.com/bibliotheque.html">
-<meta property="og:image" content="https://kyodaibrain.com/images/hero-or.jpg">
+<meta property="og:image" content="https://kyodaibrain.com/images/biblio/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,6 +35,7 @@ a{color:#f5c451;text-decoration:none}a:hover{color:#ffe3a1}
 @media (max-width:600px){.demo-gauche{min-height:420px!important}.constellation{zoom:.74}.demo-droite{padding:14px!important}
 header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-child{margin-left:auto;padding:8px 14px!important;min-height:38px!important;font-size:14px!important}header nav>div{order:3;width:100%;margin-left:0!important;flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;font-size:14px!important;padding-bottom:2px}}</style>
 <style>@media (min-width:601px) and (max-width:900px){header nav{gap:12px!important;padding:12px 18px!important;flex-wrap:nowrap!important}header nav>div{gap:14px!important;font-size:14px!important;flex-wrap:nowrap!important}header nav>a:last-child{padding:9px 14px!important;font-size:14px!important}}@media (min-width:601px) and (max-width:760px){header nav>a:first-child span{display:none}}</style>
+<link rel="stylesheet" href="bibliotheque.css">
 </head>
 <body>
 <div style="font-family:Inter,system-ui,sans-serif;color:#eceef4;background:#070a14;min-height:100vh">
@@ -45,10 +46,43 @@ header nav{gap:8px 12px!important;padding:10px 16px!important}header nav>a:last-
 <a class="cta-or" href="https://github.com/cerveau-partage/studio-cerveau/releases/latest" style="background:linear-gradient(135deg,#ffe3a1,#f5c451 45%,#e9a93a);color:#2a1b00;font-weight:700;padding:11px 20px;border-radius:12px;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Télécharger</a>
 </nav>
 </header>
+<section class="b-haut monte">
+<div class="b-sur">La bibliothèque</div>
+<h1>Des effets et des monstres <span class="titre-or">à couper le souffle.</span></h1>
+<p>Tout ce que tu vois ici a été créé avec Kyodai Brain pour nos jeux Roblox.</p>
+</section>
+<section class="b-large" aria-label="Effets visuels">
+<ul class="b-vfx">
+<li class="grand" style="--c:#ff9a2e"><video muted loop playsinline preload="none" poster="images/biblio/zenith.webp" data-src="images/biblio/zenith.mp4" aria-hidden="true"></video><span>Explosion Zénith</span></li>
+<li class="grand" style="--c:#4fd6c0"><video muted loop playsinline preload="none" poster="images/biblio/magmalith.webp" data-src="images/biblio/magmalith.mp4" aria-hidden="true"></video><span>Révélation secrète</span></li>
+<li style="--c:#ff7a2b"><video muted loop playsinline preload="none" poster="images/biblio/feu.webp" data-src="images/biblio/feu.mp4" aria-hidden="true"></video><span>Aura de feu</span></li>
+<li style="--c:#5fc8ff"><video muted loop playsinline preload="none" poster="images/biblio/galaxie.webp" data-src="images/biblio/galaxie.mp4" aria-hidden="true"></video><span>Aura galaxie</span></li>
+<li style="--c:#4d6bff"><video muted loop playsinline preload="none" poster="images/biblio/brasier-bleu.webp" data-src="images/biblio/brasier-bleu.mp4" aria-hidden="true"></video><span>Brasier bleu</span></li>
+<li style="--c:#ffc24a"><video muted loop playsinline preload="none" poster="images/biblio/lion.webp" data-src="images/biblio/lion.mp4" aria-hidden="true"></video><span>Révélation légendaire</span></li>
+<li style="--c:#a8e4ff"><video muted loop playsinline preload="none" poster="images/biblio/givre.webp" data-src="images/biblio/givre.mp4" aria-hidden="true"></video><span>Aura de givre</span></li>
+<li style="--c:#6f9bff"><video muted loop playsinline preload="none" poster="images/biblio/baleine.webp" data-src="images/biblio/baleine.mp4" aria-hidden="true"></video><span>Révélation lunaire</span></li>
+<li class="fin" style="--c:#5db4ff"><video muted loop playsinline preload="none" poster="images/biblio/eau.webp" data-src="images/biblio/eau.mp4" aria-hidden="true"></video><span>Jet d'eau</span></li>
+</ul>
+<div class="b-pied"><span>Effets filmés dans Roblox Studio.</span><button type="button" id="b-pause">Mettre en pause</button></div>
+</section>
+<section class="b-large" id="dragons">
+<div class="b-tete"><div class="b-sur">Modèles 3D</div><h2>Six dragons. Fais-les tourner.</h2><p>Leurs textures, leurs yeux et leurs lueurs viennent d'être refaits pour notre jeu Don't Let Go.</p></div>
+<div class="b-dragons">
+<div class="b-scene" id="b-scene" tabindex="0" role="group" aria-label="Dragon en 3D" style="--c:#f7a52b"><b>Eclipse Wyrm</b><small>Glisse pour le faire tourner</small></div>
+<div class="b-choix">
+<button type="button" aria-pressed="false" data-n="eclipse-wyrm" data-nom="Eclipse Wyrm" style="--c:#f7a52b"><img src="images/biblio/eclipse-wyrm-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Eclipse Wyrm</span></button>
+<button type="button" aria-pressed="false" data-n="crystal-hydra" data-nom="Crystal Hydra" style="--c:#27c4e8"><img src="images/biblio/crystal-hydra-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Crystal Hydra</span></button>
+<button type="button" aria-pressed="false" data-n="nebula-drake" data-nom="Nebula Drake" style="--c:#b45cff"><img src="images/biblio/nebula-drake-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Nebula Drake</span></button>
+<button type="button" aria-pressed="false" data-n="angel-dragon" data-nom="Angel Dragon" style="--c:#f0cf7a"><img src="images/biblio/angel-dragon-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Angel Dragon</span></button>
+<button type="button" aria-pressed="false" data-n="cosmic-leviathan" data-nom="Cosmic Leviathan" style="--c:#5a5cff"><img src="images/biblio/cosmic-leviathan-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Cosmic Leviathan</span></button>
+<button type="button" aria-pressed="false" data-n="glacier-wyrm" data-nom="Glacier Wyrm" style="--c:#7fc4f5"><img src="images/biblio/glacier-wyrm-petit.webp" alt="" width="360" height="360" loading="lazy"><span>Glacier Wyrm</span></button>
+</div></div>
+<div class="b-pied"><span>Ces effets et ces dragons sont des exemples de ce qu'on crée avec l'app. Ils ne sont pas tous dans les packs des abonnés.</span></div>
+</section>
 <section style="max-width:1200px;margin:0 auto;padding:80px 24px 30px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
 <div class="monte" style="flex:1 1 560px;min-width:0">
-<div style="color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:16px">La bibliothèque</div>
-<h1 style="font-family:Fraunces,serif;font-weight:650;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:0 0 20px">Tout ce que tu as, <span class='titre-or'>rangé et retrouvé.</span></h1>
+<div style="color:#f5c451;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:16px">Le rangement</div>
+<h2 class="b-h2">Tout ce que tu as, <span class='titre-or'>rangé et retrouvé.</span></h2>
 <p style="font-size:18px;line-height:1.65;color:#c3c9d8;margin:0;max-width:640px">Le studio range tes images, tes modèles 3D, tes sons et tes codes, puis les retrouve en un instant, en français comme en anglais. Les agents y piochent pour construire tes jeux.</p>
 </div></section>
 <section style="max-width:1200px;margin:0 auto;padding:10px 24px 30px">
@@ -110,5 +144,6 @@ fetch("https://api.github.com/repos/cerveau-partage/studio-cerveau/releases/late
 var a=(d.assets||[]).filter(function(x){return /installer/i.test(x.name)})[0]; if(!a) return;
 document.querySelectorAll('a[href="'+p+'"]').forEach(function(l){l.href=a.browser_download_url; l.setAttribute("download","");});
 }).catch(function(){});})();</script>
+<script src="bibliotheque.js" defer></script>
 </body>
 </html>
