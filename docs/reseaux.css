@@ -1,0 +1,18 @@
+/* Discord et groupe Roblox, en haut de chaque page.
+   Grand écran : dans la barre, à côté de Télécharger. Plus petit : une ligne au-dessus, qui s'efface quand on descend. */
+.reseaux{display:flex;gap:10px;font-family:Inter,system-ui,sans-serif}
+.reseaux a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;box-sizing:border-box;padding:0 15px;border-radius:12px;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.reseaux svg{flex:none}
+.reseaux .r-discord{background:linear-gradient(135deg,#7480ff,#5865f2 55%,#4650d8);color:#fff;box-shadow:0 6px 20px #5865f240}
+.reseaux .r-roblox{background:linear-gradient(135deg,#fff,#dfe4f0);color:#12151f;box-shadow:0 6px 20px #ffffff1f}
+.reseaux a:hover{transform:translateY(-2px)}
+.reseaux a:focus-visible{outline:3px solid #f5c451;outline-offset:2px}
+header .r-haut{display:none}
+.r-page{margin:0 0 22px;flex-wrap:wrap}
+@media (max-width:1219px){
+header:has(.r-haut){top:-56px!important}
+header .r-nav{display:none}
+header .r-haut{display:flex;justify-content:center;height:56px;align-items:flex-end;padding:0 16px}
+header .r-haut a{flex:1;max-width:260px}
+}
+@media (prefers-reduced-motion:reduce){.reseaux a{transition:none}.reseaux a:hover{transform:none}}
